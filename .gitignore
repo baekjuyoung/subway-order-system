@@ -1,0 +1,18 @@
+# Compiled files
+client
+server
+db_server
+*.o
+*.exe
+
+# Runtime data
+order_number.txt
+order_number.tmp
+
+# IDE settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
