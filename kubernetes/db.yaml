@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: subway-db
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: subway-db
+  template:
+    metadata:
+      labels:
+        app: subway-db
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: subway-worker
+      containers:
+        - name: subway-db
+          image: subway-db:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 6000
+          env:
+            - name: DATA_DIR
+              value: "/data"
+          volumeMounts:
+            - name: db-storage
+              mountPath: /data
+      volumes:
+        - name: db-storage
+          persistentVolumeClaim:
+            claimName: subway-db-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db-service
+spec:
+  type: ClusterIP
+  selector:
+    app: subway-db
+  ports:
+    - protocol: TCP
+      port: 6000
+      targetPort: 6000

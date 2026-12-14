@@ -1,0 +1,17 @@
+FROM gcc:latest
+
+WORKDIR /app
+
+COPY db_server.c .
+COPY menu.txt option.txt extra.txt ./
+
+RUN gcc db_server.c -o db_server -pthread
+
+RUN mkdir -p /data
+
+ENV DATA_DIR=/data
+
+EXPOSE 6000
+
+CMD ["./db_server"]
+
