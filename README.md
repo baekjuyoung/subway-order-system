@@ -138,7 +138,7 @@ flowchart TB
                 PV["PersistentVolume<br/>1Gi"]
                 FILE["order_number.txt"]
 
-                PVC <--> PV
+                PVC ---|Binding| PV
                 PV --- FILE
             end
 
@@ -180,34 +180,6 @@ flowchart TB
     class API,SCH,CM,ETCD master
     class NS,S1,S2,S3,DS,TP,MENU server
     class LOCK,PVC,PV,FILE storage
-```
-
----
-
-## 프로젝트 구조
-
-```text
-subway-order-system
-├── client.c
-├── server.c
-├── db_server.c
-├── makefile
-│
-├── menu.txt
-├── option.txt
-├── extra.txt
-│
-├── Dockerfile.server
-├── Dockerfile.db
-│
-├── kubernetes
-│   ├── custom-resources.yaml
-│   ├── db.yaml
-│   ├── server.yaml
-│   └── storage.yaml
-│
-├── .gitignore
-└── README.md
 ```
 
 ---
@@ -259,5 +231,7 @@ subway-order-system
 ## Project Preview
 
 ### 프로그램 실행 화면
+
+<img width="48%" alt="image" src="https://github.com/user-attachments/assets/038c81ac-f9f1-49ed-9a45-34fcbb704d35" />
 <img width="48%" alt="image" src="https://github.com/user-attachments/assets/efde8ea1-bf91-43f1-af92-01fa91a53ed3" />
 
